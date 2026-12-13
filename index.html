@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102c27">
+  <title>pacsa1 | Control de producción</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#inicio" aria-label="pacsa1, inicio"><span class="brand-mark">P</span><span>pacsa<span class="brand-light">1</span><small>CONTROL DE PRODUCCIÓN</small></span></a>
+    <div class="menu-caption">MENÚ PRINCIPAL</div>
+    <nav aria-label="Navegación principal">
+      <a class="nav-link active" href="#inicio" data-page="inicio"><span class="nav-icon">⌂</span>Inicio</a>
+      <a class="nav-link" href="#produccion" data-page="produccion"><span class="nav-icon">▤</span>Producción</a>
+      <a class="nav-link" href="#decomisos" data-page="decomisos"><span class="nav-icon">◈</span>Decomisos</a>
+      <a class="nav-link" href="#historial" data-page="historial"><span class="nav-icon">◷</span>Historial</a>
+      <a class="nav-link" href="#reportes" data-page="reportes"><span class="nav-icon">▥</span>Reportes</a>
+    </nav>
+    <div class="sidebar-bottom"><span class="status-dot"></span> Sistema listo <span class="version">v0.1</span></div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">☰</button>
+      <div class="crumb">PACSA <span>/</span> <b id="breadcrumb">INICIO</b></div>
+      <div class="topbar-right"><span class="today" id="today"></span><span class="avatar">P</span></div>
+    </header>
+    <section class="page" id="page">
+      <div class="welcome-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> PANEL DE CONTROL</div><h1 class="welcome-script">No subestimes lo que puedes construir.</h1><p class="subtitle">Aquí tienes el resumen de operación de hoy.</p></div><button class="primary-button" id="newRecord"><span>＋</span> Nueva producción</button></div>
+      <div class="date-banner"><div class="date-icon">▦</div><div><strong id="fullDate"></strong><small>Jornada de producción</small></div><span class="live"><i></i> OPERACIÓN ACTIVA</span></div>
+      <section class="production-module" id="productionModule" hidden>
+        <div class="section-heading"><div><h2>Nueva producción</h2><p>Datos generales de la jornada</p></div><span class="demo-tag">CAPTURA</span></div>
+        <form class="panel production-form" id="productionForm">
+          <label>Fecha de producción<input id="productionDate" name="date" type="date" required></label>
+          <label>Nombre del líder<input id="productionLeader" name="leader" type="text" value="Marco Hernandez C." required></label>
+          <label>Número de personas<input id="productionPeople" name="people" type="text" inputmode="numeric" placeholder="Ej. 8" required></label>
+          <label>Turno<input id="productionShift" name="shift" type="text" value="M" required></label>
+          <div class="form-actions" id="generalActions"><button class="primary-button" id="continueProduction" type="button">Continuar <span>→</span></button><button class="secondary-button" id="cancelProduction" type="button">Cancelar</button></div>
+          <div class="production-details" id="productionDetails" hidden>
+          <div id="materialStep">
+          <div class="form-divider"><b>Materia prima</b><span>Kilos y lote de cuero utilizado</span></div>
+          <label>Kilos de Pierna (cuero ranchero)<input class="production-kg" id="legKg" name="legKg" type="text" inputmode="decimal" placeholder="0.00"></label>
+          <label>Lote de cuero de Pierna<input id="legLot" name="legLot" type="text" placeholder="Lote"></label>
+          <label>Kilos de Belly (cuero salado delgado)<input class="production-kg" id="bellyKg" name="bellyKg" type="text" inputmode="decimal" placeholder="0.00"></label>
+          <label>Lote de cuero de Belly<input id="bellyLot" name="bellyLot" type="text" placeholder="Lote"></label>
+          <div class="form-actions"><button class="primary-button" id="continueSalt" type="button">Continuar <span>→</span></button><button class="secondary-button" id="backToGeneral" type="button">Volver</button></div>
+          </div>
+          <div id="saltStep" hidden>
+          <div class="form-divider"><b>Sal utilizada</b><span>Lote que está actualmente en uso</span></div>
+          <div class="salt-lot-card"><div><small>LOTE ACTUAL</small><b id="currentSaltLot">6345C41254</b></div><div class="remaining-salt"><small>RESTA DISPONIBLE</small><b id="currentSaltBalance">19.80 kg</b></div></div>
+          <label>Consumo de sal actual (kg)<input class="production-kg salt-use" id="prodSaltOld" type="text" inputmode="decimal" placeholder="0.00"><small>Disponible antes del consumo: <span id="saltAvailableHint">19.80 kg</span></small></label>
+          <div class="form-divider"><b>Sal 2</b><span>Captura el nuevo lote cuando cambie la sal</span></div>
+          <label>Nuevo lote de sal<input id="newSaltLotName" type="text" value="6346C41255" placeholder="Escribe el número de lote"></label>
+          <label>Consumo de Sal 2 (kg)<input class="production-kg salt-use" id="prodSaltNew" type="text" inputmode="decimal" placeholder="0.00"><small>Consumo del nuevo lote</small></label>
+          <div class="salt-meter" aria-label="Indicador de consumo"><span id="saltMeterFill"></span></div>
+          <div class="salt-total-banner">Sal utilizada en esta producción <b id="prodSaltTotal">0.00 kg</b></div>
+          <div class="form-actions"><button class="primary-button" id="continueDistribution" type="button">Continuar <span>→</span></button><button class="secondary-button" id="backToMaterial" type="button">Volver a materia prima</button></div>
+          </div>
+          <div id="distributionStep" hidden>
+          <div class="form-divider"><b>Distribución de sal</b><span id="allocationSuggestion">Referencia anterior: 13 + 10.8 = 23.8 kg. Sugerencia 45% Pierna y 55% Belly.</span></div>
+          <label>Sal para Pierna (kg)<input class="production-kg" id="saltToLeg" type="text" inputmode="decimal" placeholder="0.00"></label>
+          <label>Sal para Belly (kg)<input class="production-kg" id="saltToBelly" type="text" inputmode="decimal" placeholder="0.00"></label>
+          <div class="salt-total-banner allocation-check">Total distribuido <b id="allocationTotal">0.00 kg</b><span id="allocationMessage">Debe sumar exactamente la sal preparada y Pierna debe ser menor que Belly.</span></div>
+          <div class="form-actions"><button class="primary-button" id="continueDecomiso" type="button">Continuar <span>→</span></button><button class="secondary-button" id="backToSalt" type="button">Volver a sal</button></div>
+          </div>
+          <div id="decomisoStep" hidden><div class="form-divider"><b>Decomiso</b><span>Captura el total y distribúyelo entre uno o ambos tipos.</span></div><label>Decomiso total (kg)<input id="decomisoTotal" class="production-kg" type="text" inputmode="decimal" placeholder="0.00"></label><label id="rancheroDecomisoRow">Cantidad para Ranchero (kg) · máximo 2 kg<input id="rancheroDecomiso" class="production-kg" type="text" inputmode="decimal" placeholder="0.00"></label><label id="bellyDecomisoRow">Cantidad para Belly (kg)<input id="bellyDecomiso" class="production-kg" type="text" inputmode="decimal" placeholder="0.00"></label><div class="salt-total-banner">Total distribuido <b id="decomisoDistributedTotal">0.00 kg</b><span id="decomisoAllocationMessage">La suma distribuida debe coincidir con el decomiso total.</span></div><div class="form-actions"><button class="primary-button" id="continueFinalSummary" type="button">Continuar <span>→</span></button><button class="secondary-button" id="backToDistribution" type="button">Volver a distribución</button></div></div>
+          <div id="summaryStep" hidden><div class="form-divider"><b>Resumen de producción</b><span>Revisa los datos antes de guardar</span></div><div class="result-box" id="productionResults"><b>Resultados</b><span id="resultText">El resumen aparecerá aquí.</span><span id="summarySaltLots"></span></div><div class="form-actions"><button class="primary-button" type="submit">Finalizar y guardar <span>✓</span></button></div></div>
+          </div>
+        </form>
+      </section>
+      <div class="section-heading"><div><h2>Resumen del día</h2><p>Indicadores de producción y control</p></div><span class="demo-tag">VISTA PREVIA</span></div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-head"><span>Producciones</span><span class="stat-icon mint">▤</span></div><div class="stat-number">—</div><div class="stat-foot">Registros de hoy</div></article>
+        <article class="stat-card"><div class="stat-head"><span>Sal utilizada</span><span class="stat-icon gold">◉</span></div><div class="stat-number">— <small>kg</small></div><div class="stat-foot">Total de la jornada</div></article>
+        <article class="stat-card"><div class="stat-head"><span>Personas</span><span class="stat-icon blue">♙</span></div><div class="stat-number">—</div><div class="stat-foot">En los turnos registrados</div></article>
+        <article class="stat-card"><div class="stat-head"><span>Decomisos</span><span class="stat-icon rose">◈</span></div><div class="stat-number">— <small>kg</small></div><div class="stat-foot">Pierna y Belly</div></article>
+      </div>
+      <div class="content-grid"><article class="panel quick-panel"><div class="panel-title"><div><h2>Accesos rápidos</h2><p>Continúa con una tarea</p></div><span class="dots">•••</span></div><div class="quick-list"><a href="#produccion" data-page="produccion"><span class="quick-icon mint">＋</span><span><b>Registrar producción</b><small>Captura un nuevo lote y turno</small></span><span class="arrow">›</span></a><a href="#decomisos" data-page="decomisos"><span class="quick-icon rose">◈</span><span><b>Registrar decomisos</b><small>Agrega lotes de cuero y cantidades</small></span><span class="arrow">›</span></a><a href="#historial" data-page="historial"><span class="quick-icon blue">◷</span><span><b>Consultar historial</b><small>Busca registros anteriores</small></span><span class="arrow">›</span></a></div></article>
+      <article class="panel progress-panel"><div class="panel-title"><div><h2>Tu espacio de trabajo</h2><p>Etapas del sistema</p></div></div><div class="stage-list"><div class="stage done"><span>✓</span><div><b>Diseño y navegación</b><small>Módulo actual</small></div><em>EN REVISIÓN</em></div><div class="stage"><span>02</span><div><b>Cálculos de sal</b><small>Cubetas, lotes y saldos</small></div><em>PRÓXIMO</em></div><div class="stage"><span>03</span><div><b>Producción y decomisos</b><small>Captura de operación</small></div><em>PENDIENTE</em></div></div></article></div>
+      <footer>pacsa1 <span>·</span> Control operativo de producción <span class="footer-right">Diseñado para web y celular</span></footer>
+    </section>
+  </main>
+  <nav class="mobile-nav" aria-label="Navegación móvil"><a class="active" href="#inicio" data-page="inicio"><span>⌂</span>Inicio</a><a href="#produccion" data-page="produccion"><span>▤</span>Producción</a><a href="#decomisos" data-page="decomisos"><span>◈</span>Decomisos</a><a href="#historial" data-page="historial"><span>◷</span>Historial</a></nav>
+  <script src="app.js"></script>
+</body>
+</html>
+
