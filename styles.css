@@ -31,3 +31,5 @@
 .production-day-card{cursor:pointer;transition:transform .15s,box-shadow .15s}.production-day-card:hover,.production-day-card:focus{transform:translateY(-2px);box-shadow:0 5px 16px #17382a18;outline:2px solid #d9e8c7}
 
 .production-day-card{cursor:pointer}.production-day-card:hover{box-shadow:0 5px 16px #18322d14;transform:translateY(-1px)}.production-day-card:focus-visible{outline:2px solid #65824d;outline-offset:3px}
+
+.daily-results-window .sidebar,.daily-results-window .topbar,.daily-results-window .mobile-nav,.daily-results-window .scrim{display:none!important}.daily-results-window .main{margin:0}.daily-results-window .page{max-width:900px;padding:28px}.daily-results-window .page>:not(#resumen-produccion){display:none!important}.daily-results-window .daily-results-panel{display:block}
