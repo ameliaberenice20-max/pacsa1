@@ -86,6 +86,11 @@
         <div class="section-heading reception-list-heading"><div><h2>Registros de mercancía</h2><p>Recepciones guardadas y pendientes</p></div><span id="receptionCount" class="demo-tag">0 REGISTROS</span></div>
         <div class="panel reception-table-wrap"><table class="reception-table"><thead><tr><th>Foto</th><th>Fecha</th><th>Tipo de cuero / Lote</th><th>Cantidad</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="receptionRows"></tbody></table><p id="receptionEmpty" class="reception-empty">Todavía no hay registros.</p></div>
       </section>
+      <section class="production-module" id="historyModule" hidden>
+        <div class="section-heading"><div><h2>Historial de producción</h2><p>Consulta producciones guardadas</p></div><span id="historyCount" class="demo-tag">0 REGISTROS</span></div>
+        <div class="panel history-filters"><label>Buscar por fecha, líder o lote<input id="historySearch" type="search" placeholder="Escribe para buscar"></label></div>
+        <div class="panel reception-table-wrap"><table class="reception-table"><thead><tr><th>Fecha</th><th>Líder / turno</th><th>Pierna</th><th>Belly</th><th>Sal utilizada</th><th>Producción total</th><th>Lote de proceso</th></tr></thead><tbody id="historyRows"></tbody></table><p id="historyEmpty" class="reception-empty">Aún no hay producciones guardadas.</p></div>
+      </section>
       <div class="section-heading"><div><h2>Resumen del día</h2><p>Indicadores de producción y control</p></div><span class="demo-tag">VISTA PREVIA</span></div>
       <div class="stats-grid">
         <article class="stat-card"><div class="stat-head"><span>Producciones</span><span class="stat-icon mint">▤</span></div><div class="stat-number">—</div><div class="stat-foot">Registros de hoy</div></article>
