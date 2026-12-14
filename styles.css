@@ -27,3 +27,5 @@
 .history-toolbar[hidden]{display:none!important}
 .daily-results-panel{margin:14px 0 24px;padding:15px}.daily-grand-total{font:700 17px Arial,sans-serif;color:#31503a}.daily-empty{font-size:11px;color:#89978f;padding:10px 0}.daily-record{background:#f2f6ec;border:1px solid #e1ead5;border-radius:9px;padding:13px;margin-top:10px;color:#35513d;font:11px Arial,sans-serif}.daily-record h3{font:700 12px Arial,sans-serif;margin:0 0 8px}.daily-block{margin:8px 0}.daily-block>b{display:block;margin-bottom:4px;color:#284b39}.daily-block p{margin:3px 0;color:#64775f;line-height:1.45}.daily-block.observations{padding-top:8px;border-top:1px solid #dfe8d8}
 
+
+.production-day-card{cursor:pointer;transition:transform .15s,box-shadow .15s}.production-day-card:hover,.production-day-card:focus{transform:translateY(-2px);box-shadow:0 5px 16px #17382a18;outline:2px solid #d9e8c7}
