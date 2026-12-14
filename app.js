@@ -80,3 +80,5 @@ updateDashboardSummary();document.getElementById('productionForm').addEventListe
 
 
 function showDailyResults(){const panel=document.getElementById('resumen-produccion');panel.hidden=false;document.getElementById('breadcrumb').textContent='PRODUCCIÓN DEL DÍA';document.querySelectorAll('[data-page]').forEach(item=>item.classList.toggle('active',item.dataset.page==='resumen'));panel.scrollIntoView({behavior:'smooth',block:'start'})}document.getElementById('productionDayCard').addEventListener('click',showDailyResults);document.getElementById('productionDayCard').addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();showDailyResults()}});
+
+document.getElementById('productionDayCard').addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();event.currentTarget.click()}});
