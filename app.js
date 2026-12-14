@@ -79,6 +79,8 @@ updateDashboardSummary();document.getElementById('productionForm').addEventListe
 
 
 
-function showDailyResults(){const panel=document.getElementById('resumen-produccion');panel.hidden=false;document.getElementById('breadcrumb').textContent='PRODUCCIÓN DEL DÍA';document.querySelectorAll('[data-page]').forEach(item=>item.classList.toggle('active',item.dataset.page==='resumen'));panel.scrollIntoView({behavior:'smooth',block:'start'})}document.getElementById('productionDayCard').addEventListener('click',showDailyResults);document.getElementById('productionDayCard').addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();showDailyResults()}});
+function showDailyResults(){const resultUrl=new URL(window.location.href);resultUrl.search='?view=daily-results';resultUrl.hash='';window.open(resultUrl.href,'_blank','noopener')}document.getElementById('productionDayCard').addEventListener('click',showDailyResults);document.getElementById('productionDayCard').addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();showDailyResults()}});
 
 document.getElementById('productionDayCard').addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();event.currentTarget.click()}});
+
+if(new URLSearchParams(window.location.search).get('view')==='daily-results'){document.body.classList.add('daily-results-window');document.getElementById('resumen-produccion').hidden=false}
