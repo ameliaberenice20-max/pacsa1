@@ -13,7 +13,7 @@
     <div class="menu-caption">MENÚ PRINCIPAL</div>
     <nav aria-label="Navegación principal">
       <a class="nav-link active" href="#inicio" data-page="inicio"><span class="nav-icon">⌂</span>Inicio</a>
-      <a class="nav-link" href="#produccion" data-page="produccion"><span class="nav-icon">▤</span>Producción</a>
+      <a class="nav-link" href="#resumen-produccion" data-page="resumen"><span class="nav-icon">▤</span>Producción</a>
       <a class="nav-link" href="#decomisos" data-page="decomisos"><span class="nav-icon">◈</span>Decomisos</a>
       <a class="nav-link" href="#historial" data-page="historial"><span class="nav-icon">◷</span>Historial</a>
       <a class="nav-link" href="#reportes" data-page="reportes"><span class="nav-icon">▥</span>Reportes</a>
@@ -30,7 +30,7 @@
     <section class="page" id="page">
       <div class="welcome-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> PANEL DE CONTROL</div><h1 class="welcome-script">No subestimes lo que puedes construir.</h1><p class="subtitle">Aquí tienes el resumen de operación de hoy.</p></div><button class="primary-button" id="newRecord"><span>＋</span> Nueva producción</button></div>
       <div class="date-banner"><div class="date-icon">▦</div><div><strong id="fullDate"></strong><small>Jornada de producción</small></div><span class="live"><i></i> OPERACIÓN ACTIVA</span></div>
-      <section class="panel daily-results-panel"><div class="panel-title"><div><h2>Resultados finales del día</h2><p>Resumen de las producciones registradas hoy</p></div><strong id="dailyGrandTotal" class="daily-grand-total">0.00 kg</strong></div><div id="dailyResults"><p class="daily-empty">Aún no hay producciones guardadas para hoy.</p></div></section>
+      <section class="panel daily-results-panel" id="resumen-produccion"><div class="panel-title"><div><h2>Resultados finales del día</h2><p>Resumen de las producciones registradas hoy</p></div><strong id="dailyGrandTotal" class="daily-grand-total">0.00 kg</strong></div><div id="dailyResults"><p class="daily-empty">Aún no hay producciones guardadas para hoy.</p></div></section>
       <section class="production-module" id="productionModule" hidden>
         <div class="section-heading"><div><h2>Nueva producción</h2><p>Datos generales de la jornada</p></div><span class="demo-tag">CAPTURA</span></div>
         <form class="panel production-form" id="productionForm">
@@ -106,7 +106,7 @@
       <footer>pacsa1 <span>·</span> Control operativo de producción <span class="footer-right">Diseñado para web y celular</span></footer>
     </section>
   </main>
-  <nav class="mobile-nav" aria-label="Navegación móvil"><a class="active" href="#inicio" data-page="inicio"><span>⌂</span>Inicio</a><a href="#produccion" data-page="produccion"><span>▤</span>Producción</a><a href="#decomisos" data-page="decomisos"><span>◈</span>Decomisos</a><a href="#historial" data-page="historial"><span>◷</span>Historial</a></nav>
+  <nav class="mobile-nav" aria-label="Navegación móvil"><a class="active" href="#inicio" data-page="inicio"><span>⌂</span>Inicio</a><a href="#resumen-produccion" data-page="resumen"><span>▤</span>Producción</a><a href="#decomisos" data-page="decomisos"><span>◈</span>Decomisos</a><a href="#historial" data-page="historial"><span>◷</span>Historial</a></nav>
   <script src="app.js"></script>
 </body>
 </html>
