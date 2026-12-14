@@ -8,7 +8,7 @@ dateField.value=localToday;
 const sidebar=document.getElementById('sidebar'),scrim=document.getElementById('scrim');
 document.getElementById('menuToggle').addEventListener('click',()=>{sidebar.classList.add('open');scrim.classList.add('show')});
 scrim.addEventListener('click',()=>{sidebar.classList.remove('open');scrim.classList.remove('show')});
-const labels={inicio:'INICIO',produccion:'PRODUCCIÓN',decomisos:'DECOMISOS',historial:'HISTORIAL',reportes:'REPORTES'};
+const labels={inicio:'INICIO',produccion:'PRODUCCIÓN',decomisos:'DECOMISOS',recepcion:'RECEPCIÓN Y PENDIENTES',historial:'HISTORIAL',reportes:'REPORTES'};
 const productionModule=document.getElementById('productionModule');
 function openProduction(){productionModule.hidden=false;document.getElementById('productionDetails').hidden=true;document.getElementById('generalActions').hidden=false;for(const id of ['materialStep','saltStep','distributionStep','decomisoStep','processLotStep','summaryStep'])document.getElementById(id).hidden=true;document.getElementById('currentSaltBalance').textContent=`${currentSaltBalance.toFixed(2)} kg`;document.getElementById('saltAvailableHint').textContent=`${currentSaltBalance.toFixed(2)} kg`;document.getElementById('breadcrumb').textContent='PRODUCCIÓN';productionModule.scrollIntoView({behavior:'smooth',block:'start'})}
 document.getElementById('newRecord').addEventListener('click',openProduction);
