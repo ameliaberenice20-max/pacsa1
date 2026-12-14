@@ -76,15 +76,15 @@
         <form class="panel production-form reception-form" id="receptionForm">
           <label>Fecha<input id="receptionDate" type="date" required></label>
           <label>Mercancía<input id="receptionItem" type="text" placeholder="Nombre de la mercancía" required></label>
-          <label>Proveedor<input id="receptionSupplier" type="text" placeholder="Nombre del proveedor"></label>
           <label>Lote<input id="receptionLot" type="text" placeholder="Lote de mercancía"></label>
           <label>Cantidad recibida (kg)<input id="receptionQty" type="text" inputmode="decimal" placeholder="0.00" required></label>
           <label>Estado<select id="receptionStatus"><option value="received">Recibida</option><option value="pending">Pendiente</option></select></label>
+          <label>Foto de la mercancía<input id="receptionPhoto" type="file" accept="image/*" capture="environment"><small>Opcional. Puedes tomar una foto o elegirla del dispositivo.</small><img id="receptionPhotoPreview" class="photo-preview" alt="Vista previa de mercancía" hidden></label>
           <label class="reception-notes">Observaciones<textarea id="receptionNotes" rows="3" placeholder="Detalles o seguimiento"></textarea></label>
           <div class="form-actions"><button class="primary-button" type="submit">Guardar recepción <span>✓</span></button><button class="secondary-button" id="exitReception" type="button">Volver al inicio</button></div>
         </form>
         <div class="section-heading reception-list-heading"><div><h2>Registros de mercancía</h2><p>Recepciones guardadas y pendientes</p></div><span id="receptionCount" class="demo-tag">0 REGISTROS</span></div>
-        <div class="panel reception-table-wrap"><table class="reception-table"><thead><tr><th>Fecha</th><th>Mercancía / Lote</th><th>Proveedor</th><th>Cantidad</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="receptionRows"></tbody></table><p id="receptionEmpty" class="reception-empty">Todavía no hay registros.</p></div>
+        <div class="panel reception-table-wrap"><table class="reception-table"><thead><tr><th>Foto</th><th>Fecha</th><th>Mercancía / Lote</th><th>Cantidad</th><th>Estado</th><th>Acción</th></tr></thead><tbody id="receptionRows"></tbody></table><p id="receptionEmpty" class="reception-empty">Todavía no hay registros.</p></div>
       </section>
       <div class="section-heading"><div><h2>Resumen del día</h2><p>Indicadores de producción y control</p></div><span class="demo-tag">VISTA PREVIA</span></div>
       <div class="stats-grid">
